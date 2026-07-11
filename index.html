@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joan Manuel Castro — Ciberseguridad</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#070c14;--pan:#0d1520;--pan2:#111c2c;--bdr:#1b2838;--txt:#e6ebf5;--mut:#7f8ba3;--acc:#00b4d8;--acc2:#3b82f6;--glow:rgba(0,180,216,.25)}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden;line-height:1.6}
+
+/* Background grid */
+.bg-grid{position:fixed;inset:0;z-index:0;background-image:linear-gradient(rgba(0,180,216,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,216,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 50% 20%,#000 40%,transparent 100%)}
+.bg-glow{position:fixed;top:-200px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,var(--glow),transparent 70%);z-index:0;pointer-events:none}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:16px 6vw;backdrop-filter:blur(12px);background:rgba(7,12,20,.7);border-bottom:1px solid var(--bdr)}
+.logo{font-weight:700;font-size:16px;letter-spacing:1px;display:flex;align-items:center;gap:8px}
+.logo .dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.navlinks{display:flex;gap:28px;font-size:13px}
+.navlinks a{color:var(--mut);text-decoration:none;transition:color .2s;position:relative}
+.navlinks a:hover{color:var(--acc)}
+.navlinks a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--acc);transition:width .25s}
+.navlinks a:hover::after{width:100%}
+.nav-cta{background:var(--acc);color:#00161c;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;transition:transform .15s}
+.nav-cta:hover{transform:translateY(-1px)}
+@media(max-width:760px){.navlinks{display:none}}
+
+section{position:relative;z-index:1;padding:100px 6vw}
+
+/* Hero */
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:70px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:rgba(0,180,216,.08);border:1px solid rgba(0,180,216,.25);color:var(--acc);font-size:11px;letter-spacing:1.5px;padding:6px 14px;border-radius:999px;width:fit-content;margin-bottom:26px;text-transform:uppercase}
+.hero h1{font-size:clamp(38px,7vw,72px);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:18px}
+.hero h1 span{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(15px,2vw,19px);color:var(--mut);max-width:620px;margin-bottom:34px}
+.term{background:var(--pan);border:1px solid var(--bdr);border-radius:10px;max-width:520px;font-family:Consolas,monospace;font-size:13px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);margin-bottom:36px}
+.term-bar{display:flex;gap:6px;padding:10px 14px;background:var(--pan2);border-bottom:1px solid var(--bdr)}
+.term-bar span{width:10px;height:10px;border-radius:50%}
+.term-bar span:nth-child(1){background:#ef4444}.term-bar span:nth-child(2){background:#f59e0b}.term-bar span:nth-child(3){background:#22c55e}
+.term-body{padding:16px 18px;min-height:96px}
+.term-body .l{color:var(--mut)}
+.term-body .p{color:var(--acc)}
+.term-body .w{color:var(--txt)}
+.cursor{display:inline-block;width:7px;height:14px;background:var(--acc);animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:12px 24px;border-radius:8px;font-size:13px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .2s;border:1px solid transparent}
+.btn-pri{background:var(--acc);color:#00161c;box-shadow:0 0 0 rgba(0,180,216,.4)}
+.btn-pri:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,180,216,.35)}
+.btn-sec{background:transparent;border-color:var(--bdr);color:var(--txt)}
+.btn-sec:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+
+/* Section heading */
+.shead{margin-bottom:44px}
+.shead .num{color:var(--acc);font-family:Consolas,monospace;font-size:13px;letter-spacing:2px;margin-bottom:8px;display:block}
+.shead h2{font-size:clamp(26px,4vw,38px);font-weight:800}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:start}
+.about-grid p{color:var(--mut);margin-bottom:16px;font-size:15px}
+.about-grid p strong{color:var(--txt)}
+.stat-card{background:var(--pan);border:1px solid var(--bdr);border-radius:12px;padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc)}
+.stat-card .n{font-size:26px;font-weight:800;color:var(--acc)}
+.stat-card .l{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+
+/* Skills */
+.skill-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.skill-card{background:var(--pan);border:1px solid var(--bdr);border-radius:14px;padding:26px;transition:border-color .2s,transform .2s}
+.skill-card:hover{border-color:var(--acc);transform:translateY(-4px)}
+.skill-card h3{font-size:15px;margin-bottom:16px;display:flex;align-items:center;gap:10px;color:var(--acc)}
+.skill-card h3 i{width:8px;height:8px;background:var(--acc);border-radius:2px;display:inline-block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--pan2);border:1px solid var(--bdr);color:var(--txt);font-size:12px;padding:6px 12px;border-radius:6px;transition:all .2s}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+
+/* Projects */
+.proj{background:linear-gradient(160deg,var(--pan),var(--pan2));border:1px solid var(--bdr);border-radius:16px;padding:34px;margin-bottom:26px;position:relative;overflow:hidden}
+.proj::after{content:'';position:absolute;top:-40%;right:-10%;width:300px;height:300px;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+.proj-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:14px;position:relative;z-index:1}
+.proj-title{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
+.proj-badge{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:4px 10px;border-radius:999px;background:rgba(0,180,216,.12);color:var(--acc);border:1px solid rgba(0,180,216,.3)}
+.proj-badge.wip{background:rgba(245,158,11,.12);color:#f59e0b;border-color:rgba(245,158,11,.3)}
+.proj p.desc{color:var(--mut);font-size:14px;margin-bottom:18px;max-width:680px;position:relative;z-index:1}
+.proj-feats{list-style:none;margin-bottom:20px;position:relative;z-index:1}
+.proj-feats li{color:var(--mut);font-size:13px;padding:5px 0 5px 20px;position:relative}
+.proj-feats li::before{content:'▹';position:absolute;left:0;color:var(--acc)}
+.proj-links{display:flex;gap:12px;position:relative;z-index:1}
+.proj-links a{font-size:12px;font-weight:700;color:var(--txt);text-decoration:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--bdr);border-radius:7px;transition:all .2s}
+.proj-links a:hover{border-color:var(--acc);color:var(--acc)}
+
+/* Experience / Timeline */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:var(--bdr)}
+.tl-item{position:relative;margin-bottom:32px}
+.tl-item::before{content:'';position:absolute;left:-28px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(0,180,216,.15)}
+.tl-item .role{font-size:16px;font-weight:700}
+.tl-item .org{color:var(--acc);font-size:13px;margin-bottom:4px}
+.tl-item .when{color:var(--mut);font-size:12px;margin-bottom:8px}
+.tl-item p{color:var(--mut);font-size:13px}
+
+/* Certs */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cert-card{background:var(--pan);border:1px solid var(--bdr);border-radius:12px;padding:20px;display:flex;gap:14px;align-items:flex-start;transition:border-color .2s}
+.cert-card:hover{border-color:var(--acc)}
+.cert-ic{width:38px;height:38px;border-radius:8px;background:rgba(0,180,216,.1);color:var(--acc);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.cert-card .t{font-size:14px;font-weight:700}
+.cert-card .s{font-size:12px;color:var(--mut);margin-top:2px}
+
+/* Contact */
+.contact-wrap{text-align:center;max-width:600px;margin:0 auto}
+.contact-wrap h2{font-size:clamp(28px,5vw,44px);font-weight:800;margin-bottom:16px}
+.contact-wrap p{color:var(--mut);margin-bottom:36px}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.clink{background:var(--pan);border:1px solid var(--bdr);color:var(--txt);text-decoration:none;padding:14px 22px;border-radius:10px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px;transition:all .2s}
+.clink:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+
+footer{text-align:center;padding:30px;color:var(--mut);font-size:12px;border-top:1px solid var(--bdr);position:relative;z-index:1}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow"></div>
+
+<nav>
+  <div class="logo"><span class="dot"></span> JOAN.CASTRO</div>
+  <div class="navlinks">
+    <a href="#about">Sobre mí</a>
+    <a href="#skills">Habilidades</a>
+    <a href="#projects">Proyectos</a>
+    <a href="#experience">Experiencia</a>
+    <a href="#education">Educación</a>
+    <a href="#certs">Certificaciones</a>
+  </div>
+  <a class="nav-cta" href="#contact">Contacto</a>
+</nav>
+
+<section class="hero">
+  <span class="tag">● Disponible para nuevos desafíos</span>
+  <h1>Joan Manuel Castro<br><span>Ciberseguridad &amp; Pentesting</span></h1>
+  <p class="lead">Técnico en Ciberseguridad orientado a seguridad ofensiva y defensiva. Próximo a finalizar Ingeniería en Informática, construyendo herramientas propias de monitoreo y análisis de amenazas.</p>
+
+  <div class="term">
+    <div class="term-bar"><span></span><span></span><span></span></div>
+    <div class="term-body">
+      <div class="l">$ <span class="w">whoami</span></div>
+      <div class="p">joan_castro — cybersecurity_technician</div>
+      <div class="l">$ <span class="w">cat</span> roles.txt</div>
+      <div class="p">pentesting · analista_seguridad · dev<span class="cursor"></span></div>
+    </div>
+  </div>
+
+  <div class="hero-cta">
+    <a class="btn btn-pri" href="#projects">Ver proyectos</a>
+    <a class="btn btn-sec" href="#contact">Contactarme</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="shead reveal"><span class="num">01 · Sobre mí</span><h2>Perfil profesional</h2></div>
+  <div class="about-grid">
+    <div class="reveal">
+      <p>Soy <strong>Técnico en Ciberseguridad</strong>, actualmente finalizando <strong>Ingeniería en Informática</strong> en la Universidad Santo Tomás. Combino base técnica sólida en redes y sistemas con experiencia práctica en soporte técnico y desarrollo de proyectos propios de seguridad.</p>
+      <p>Me interesa tanto la <strong>seguridad ofensiva</strong> (análisis de vulnerabilidades, pentesting) como la <strong>seguridad defensiva</strong> (monitoreo, detección y gestión de incidentes) — por eso desarrollo mis propios proyectos que cubren ambos frentes, aplicando lo que aprendo en escenarios reales.</p>
+      <p>Actualmente practico en <strong>Hack The Box</strong> y desarrollo <strong>SecMonitor</strong>, un sistema SIEM propio, y <strong>FutMatch</strong>, una plataforma colaborativa con mi equipo de universidad.</p>
+    </div>
+    <div class="reveal">
+      <div class="stat-card"><div class="n">3+</div><div class="l">Proyectos de ciberseguridad</div></div>
+      <div class="stat-card"><div class="n">2</div><div class="l">Certificaciones obtenidas</div></div>
+      <div class="stat-card"><div class="n">ES / EN</div><div class="l">Español nativo · Inglés medio</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="shead reveal"><span class="num">02 · Stack</span><h2>Habilidades técnicas</h2></div>
+  <div class="skill-cols">
+    <div class="skill-card reveal">
+      <h3><i></i>Ciberseguridad ofensiva</h3>
+      <div class="chips">
+        <span class="chip">Pentesting</span><span class="chip">Análisis de vulnerabilidades</span>
+        <span class="chip">Nmap</span><span class="chip">OpenVAS</span><span class="chip">Burp Suite</span><span class="chip">cURL</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><i></i>Ciberseguridad defensiva</h3>
+      <div class="chips">
+        <span class="chip">Gestión de incidentes</span><span class="chip">Monitoreo</span>
+        <span class="chip">Wireshark</span><span class="chip">SIEM</span><span class="chip">Threat Intel</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><i></i>Desarrollo</h3>
+      <div class="chips">
+        <span class="chip">Python</span><span class="chip">Node.js</span><span class="chip">Firebase</span>
+        <span class="chip">Express</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <h3><i></i>Herramientas &amp; plataformas</h3>
+      <div class="chips">
+        <span class="chip">Render</span><span class="chip">Git / GitHub</span>
+        <span class="chip">Firestore</span><span class="chip">Chart.js</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="shead reveal"><span class="num">03 · Portafolio</span><h2>Proyectos destacados</h2></div>
+
+  <div class="proj reveal">
+    <div class="proj-top">
+      <div class="proj-title">🛡️ SecMonitor <span class="proj-badge wip">En desarrollo</span></div>
+    </div>
+    <p class="desc">Sistema SIEM propio de monitoreo de seguridad y gestión de riesgos. Detecta patrones de ataque en tiempo real, enriquece alertas con threat intelligence, mapea técnicas MITRE ATT&CK y genera informes profesionales en PDF.</p>
+    <ul class="proj-feats">
+      <li>Motor de reglas propio: fuerza bruta, escaneo de puertos, accesos anómalos</li>
+      <li>Integración con AbuseIPDB para reputación de IPs en tiempo real</li>
+      <li>Matriz de gestión de riesgos con mapa de calor interactivo</li>
+      <li>Dashboard con gráficos de tendencias, autenticación y generación de informes PDF</li>
+    </ul>
+    <div class="proj-links">
+      <a href="https://github.com/joanmanuelibacache" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+
+  <div class="proj reveal">
+    <div class="proj-top">
+      <div class="proj-title">⚽ FutMatch <span class="proj-badge wip">En desarrollo</span></div>
+    </div>
+    <p class="desc">Plataforma web/móvil colaborativa que conecta personas para organizar y unirse a partidos de fútbol, con un sistema de gamificación por niveles. Incluye un módulo para que administradores de canchas gestionen arriendos.</p>
+    <ul class="proj-feats">
+      <li>Proyecto en equipo de 4-5 integrantes — Universidad Santo Tomás</li>
+      <li>Sistema de progreso y niveles inspirado en videojuegos competitivos</li>
+      <li>Módulo de gestión de horarios y arriendo de canchas para administradores</li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="shead reveal"><span class="num">04 · Trayectoria</span><h2>Experiencia laboral</h2></div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="role">Técnico de Soporte</div>
+      <div class="org">Collocky-Opaline</div>
+      <div class="when">2024 · 3 meses · Santiago, Chile</div>
+      <p>Soporte técnico a usuarios internos y externos, resolución de incidentes de sistemas y redes, y colaboración en la implementación de medidas de seguridad y mantenimiento de infraestructura.</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="shead reveal"><span class="num">05 · Formación</span><h2>Educación</h2></div>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="role">Ingeniería en Informática</div>
+      <div class="org">Universidad Santo Tomás</div>
+      <div class="when">En curso · Próximo a finalizar</div>
+      <p>Formación integral en desarrollo de software, redes y fundamentos de ciberseguridad aplicada.</p>
+    </div>
+    <div class="tl-item reveal">
+      <div class="role">Técnico en Ciberseguridad</div>
+      <div class="org">ENAC</div>
+      <div class="when">Completado</div>
+      <p>Formación técnica especializada en fundamentos de seguridad de la información.</p>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="shead reveal"><span class="num">06 · Credenciales</span><h2>Certificaciones</h2></div>
+  <div class="cert-grid">
+    <div class="cert-card reveal">
+      <div class="cert-ic">UST</div>
+      <div><div class="t">Certificado en Ciberseguridad</div><div class="s">Universidad Santo Tomás</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-ic">PY</div>
+      <div><div class="t">Python</div><div class="s">Santander Open Academy · Dic. 2025 · 8h</div></div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-ic">HTB</div>
+      <div><div class="t">Perfil activo</div><div class="s">Hack The Box</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-wrap reveal">
+    <span class="tag" style="margin:0 auto 20px">● Hablemos</span>
+    <h2>¿Buscas un perfil de ciberseguridad?</h2>
+    <p>Estoy disponible de forma inmediata para nuevas oportunidades en pentesting, análisis de seguridad o desarrollo. Escríbeme por cualquiera de estos canales.</p>
+    <div class="contact-links">
+      <a class="clink" href="mailto:Joanibacache4@gmail.com">✉️ Joanibacache4@gmail.com</a>
+      <a class="clink" href="tel:+56928733752">📱 +56 9 2873 3752</a>
+      <a class="clink" href="https://www.linkedin.com/in/joan-ibacache-2202a8415" target="_blank" rel="noopener">💼 LinkedIn</a>
+      <a class="clink" href="https://github.com/joanmanuelibacache" target="_blank" rel="noopener">🐙 GitHub</a>
+      <a class="clink" href="https://profile.hackthebox.com/profile/019f06dc-0f00-7262-8808-d4a0ca774091" target="_blank" rel="noopener">🟩 Hack The Box</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Joan Manuel Castro — Santiago, Chile</footer>
+
+<script>
+const els=document.querySelectorAll('.reveal');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+},{threshold:0.15});
+els.forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
